@@ -1,0 +1,260 @@
+:root { 
+    --bg-outside: #050505; 
+    --bg-inside: #0f0f11;
+    --border-light: #444;
+    --text: #f4f4f7;
+    --accent: #ff6600; 
+    --accent-dim: rgba(255, 102, 0, 0.2);
+    --success: #00e676;
+    --danger: #ff3333;
+    --gold: #ffd700;
+}
+
+* { 
+    box-sizing: border-box; 
+    font-family: 'Press Start 2P', monospace; 
+    margin: 0; 
+    padding: 0; 
+}
+
+body { 
+    background: var(--bg-outside);
+    background-image: radial-gradient(circle at center, #1a0a00 0%, #050505 100%);
+    color: var(--text); 
+    display: flex; 
+    justify-content: center; 
+    align-items: flex-start; 
+    height: 100dvh; 
+    overflow: hidden; 
+    padding: 10px;
+}
+
+#game-container { 
+    width: 100%; 
+    max-width: 1100px; 
+    height: 100%;
+    display: flex; 
+    flex-direction: column; 
+    gap: 10px;
+}
+
+.dialog-box {
+    background: var(--bg-inside);
+    border: 3px solid var(--border-light);
+    border-radius: 6px;
+    padding: 15px;
+    box-shadow: 4px 4px 0px rgba(0,0,0,0.5);
+}
+
+.pixel-title { 
+    text-transform: uppercase; 
+    letter-spacing: 1px; 
+    line-height: 1.4;
+}
+
+/* FORMULARIOS (CREACIÓN DE JUGADOR) */
+.form-group { 
+    display: flex; 
+    gap: 10px; 
+    margin-bottom: 10px; 
+}
+.form-group input, .form-group select { 
+    flex: 1; 
+    width: 100%; 
+    padding: 12px; 
+    font-size: 0.6em; 
+    background: #000; 
+    border: 2px solid var(--border-light); 
+    color: var(--text); 
+    border-radius: 4px;
+}
+.form-group input:focus, .form-group select:focus {
+    border-color: var(--gold);
+    outline: none;
+}
+
+/* BOTONES */
+.btn-main {
+    width: 100%; 
+    padding: 12px; 
+    border: 2px solid var(--border-light);
+    border-radius: 4px; 
+    cursor: pointer; 
+    font-size: 0.65em; 
+    background: #000; 
+    color: var(--text); 
+    margin-bottom: 10px; 
+    text-transform: uppercase;
+    transition: all 0.2s ease;
+}
+.btn-main:hover, .btn-main:active { 
+    border-color: var(--accent); 
+    color: var(--accent); 
+    transform: translateY(2px);
+    box-shadow: none;
+}
+.btn-trade { border-color: #555; color: #aaa; background: transparent; }
+.btn-trade:hover { border-color: var(--danger); color: var(--danger); }
+
+/* NAVEGACIÓN SUPERIOR */
+.top-nav { 
+    display: flex; 
+    justify-content: space-between; 
+    align-items: center; 
+    padding: 10px 15px;
+}
+.player-info { 
+    display: flex; 
+    align-items: center; 
+    gap: 10px; 
+}
+.dorsal { 
+    font-size: 1.5em; 
+    color: var(--accent); 
+}
+.club-name { 
+    font-size: 0.55em; 
+    color: #888; 
+    display: block; 
+    margin-top: 6px; 
+    line-height: 1.5;
+}
+.economy-info { 
+    display: flex; 
+    align-items: center; 
+    gap: 15px; 
+}
+.ovr-circle { 
+    width: 45px; 
+    height: 45px; 
+    border-radius: 50%; 
+    border: 3px solid var(--gold); 
+    display: flex; 
+    align-items: center; 
+    justify-content: center; 
+    font-size: 1em; 
+    font-weight: bold; 
+    background: #000;
+    color: #fff;
+}
+.rol-badge { font-size: 0.9em; font-weight: bold; }
+
+/* CUADRÍCULA DE ESTADÍSTICAS */
+.stats-grid { 
+    display: grid; 
+    grid-template-columns: repeat(6, 1fr); 
+    gap: 5px; 
+    text-align: center; 
+    padding: 10px;
+}
+.stat-box { 
+    background: #000; 
+    border: 1px dashed var(--border-light); 
+    padding: 8px 2px; 
+    border-radius: 4px;
+}
+.s-val { display: block; font-size: 0.7em; margin-bottom: 5px; color: var(--text); }
+.s-lab { font-size: 0.45em; color: var(--accent); }
+
+/* CONTENIDO PRINCIPAL Y LOG DEL JUEGO */
+#main-content { 
+    display: flex; 
+    gap: 10px; 
+    flex: 1; 
+    overflow: hidden; 
+}
+#game-view { 
+    flex: 2; 
+    display: flex; 
+    flex-direction: column; 
+    background: #000; 
+    border: 3px solid var(--border-light); 
+    border-radius: 6px; 
+    padding: 10px; 
+    overflow-y: auto; 
+}
+#sidebar { 
+    flex: 1; 
+    display: flex; 
+    flex-direction: column; 
+    overflow-y: auto;
+}
+
+#game-log { 
+    flex: 1; 
+    display: flex; 
+    flex-direction: column; 
+    gap: 10px; 
+}
+.log-entry { 
+    border: 1px dashed var(--border-light); 
+    background: var(--bg-inside); 
+    padding: 12px;
+}
+
+/* MARCADOR EN VIVO */
+.sb-hud { 
+    display: flex; 
+    justify-content: space-between; 
+    align-items: center; 
+    margin-bottom: 15px; 
+    background: #000; 
+    border-color: var(--accent);
+}
+.hud-team { width: 35%; }
+.hud-name { font-size: 0.45em; display: block; margin-bottom: 8px; color: #aaa;}
+.hud-pts { font-size: 1.5em; color: var(--accent); }
+.hud-time { width: 30%; text-align: center; font-size: 0.55em; color: #fff; background: #111; padding: 10px; border: 2px solid #333; border-radius: 4px; line-height: 1.5;}
+
+/* TABLAS Y MODALES */
+table { width: 100%; font-size: 0.5em; border-collapse: collapse; line-height: 2; }
+td { padding: 6px 0; border-bottom: 2px dashed #222; }
+.my-row { color: var(--accent); }
+.section-title { font-size: 0.6em; color: #888; display: block; margin-bottom: 10px; text-transform: uppercase;}
+
+#profile-modal, #teams-modal {
+    scrollbar-width: none;
+}
+#profile-modal::-webkit-scrollbar, #teams-modal::-webkit-scrollbar {
+    display: none;
+}
+
+/* ========================================================= */
+/* MEDIA QUERIES (AQUÍ ESTÁ LA MAGIA PARA PANTALLAS MÓVILES) */
+/* ========================================================= */
+@media (max-width: 768px) {
+    /* El cuerpo principal deja hacer scroll si el móvil es muy pequeño */
+    body { padding: 5px; height: 100vh; overflow-y: auto; display: block;}
+    #game-container { height: auto; min-height: 100vh; }
+    
+    /* El formulario de inicio se pone en vertical */
+    .form-group { flex-direction: column; gap: 8px; }
+    
+    /* La cabecera se reestructura */
+    .top-nav { flex-direction: column; gap: 15px; align-items: flex-start; }
+    .economy-info { width: 100%; justify-content: space-between; }
+    
+    /* Las estadísticas pasan a ser de 3 en 3 (dos filas) en vez de 6 de golpe */
+    .stats-grid { grid-template-columns: repeat(3, 1fr); gap: 8px; }
+    .stat-box { padding: 10px 5px; }
+    .s-val { font-size: 0.8em; }
+    
+    /* El panel del partido y el menú derecho se ponen uno encima del otro */
+    #main-content { flex-direction: column; overflow: visible; }
+    #game-view { min-height: 350px; flex: none; height: 50vh;}
+    #sidebar { flex: none; width: 100%; overflow-y: visible;}
+    
+    /* Textos más pequeños para que no se salgan de la pantalla */
+    .pixel-title { font-size: 1em !important; }
+    .hud-pts { font-size: 1.2em; }
+    .hud-time { font-size: 0.45em; padding: 6px; }
+    .hud-name { font-size: 0.4em; }
+    
+    /* Botones más grandes para tocar con el dedo, pero letras pequeñas */
+    .btn-main { padding: 15px; font-size: 0.6em; }
+    .action-btns { grid-template-columns: 1fr !important; } /* Botones de partido en vertical */
+    
+    /* Ajustes del modal de perfil y equipos para que no se corten */
+    #profile-modal { top: 2% !important; width: 95% !important; padding: 10px; }
+    #profile-modal > div:nth-child(2) { grid-template-columns: 1fr !important; } /* El checklist debajo de los stats */
+}
